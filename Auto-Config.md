@@ -18,7 +18,7 @@ Properties:
 * `ExpectedValue` (Required in constructor): The expected value for an up to date config file.
 * `UpgradeMode` ([MergeIntoNew](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Enums/Auto/Config/EConfigVersionUpgradeMode.cs) by default): What action to take when the config is outdated.
 
-### Examples
+## Examples
 ```csharp
 public class InsanityLibConfig
 {
