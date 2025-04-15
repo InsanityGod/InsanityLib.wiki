@@ -10,7 +10,7 @@ Properties:
 * `CreateIfNotExist` (true by default): Whether the config should be automatically created if it does not exist yet.
 * `ServerSync` (false by default): Whether the config file should be synced from server to client.
 
-Validation can be done through [Validator Attributes](https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/validation?view=aspnetcore-7.0), in the event that this validation fails an attempt will be made to use the default value specified by the [DefaultValue] attribute (if successful this will result in a warning, otherwise an exception will be thrown and if `DefaultOnError` is enabled it will use default config instance instead)
+[Validation](https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/validation?view=aspnetcore-7.0) can be done through [Validator Attributes](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations?view=net-7.0), in the event that this validation fails an attempt will be made to use the default value specified by the [DefaultValue] attribute (if successful this will result in a warning, otherwise an exception will be thrown and if `DefaultOnError` is enabled it will use default config instance instead)
 ### [VersionIdentifier]
 Can be applied on fields/properties at the top level of the config to keep track of major config changes and how to handle them.
 
