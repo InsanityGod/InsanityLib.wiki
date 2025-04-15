@@ -2,7 +2,7 @@
 This library was mostly made for my own usage, so don't be surprised if documentation is lacking somewhere. Nevertheless I'll try to keep this wiki somewhat up to date.
 
 ### Library contents:
-* AutoConfig (simpler configs with data annotation validator support)
+* AutoConfig (automatic config collecting, parsing, validation and syncing)
 * AutoCommand (simpler command registration, through attributes)
 * AutoPatcher (attribute to simplify Harmony Setup)
 * ValidationUtil (for simplifying validating/fixing content of complex classes)
