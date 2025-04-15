@@ -1,0 +1,56 @@
+## Attributes
+### [AutoConfig]
+Can be applied on static fields/properties for automatic config collecting, parsing, validation and syncing.
+
+(Note: config loading happens in the StartPre stage)
+
+Properties:
+* `Path` (Required in constructor): The path to the config file, relative to config folder.
+* `DefaultOnError` (true by default): Whether it should create a default config instance if it could not understand/read the config file.
+* `CreateIfNotExist` (true by default): Whether the config should be automatically created if it does not exist yet.
+* `ServerSync` (false by default): Whether the config file should be synced from server to client.
+
+Validation can be done through [Validator Attributes](https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/validation?view=aspnetcore-7.0), in the event that this validation fails an attempt will be made to use the default value specified by the [DefaultValue] attribute (if successful this will result in a warning, otherwise an exception will be thrown and if `DefaultOnError` is enabled it will use default config instance instead)
+### [VersionIdentifier]
+Can be applied on fields/properties at the top level of the config to keep track of major config changes and how to handle them.
+
+Properties:
+* `ExpectedValue` (Required in constructor): The expected value for an up to date config file.
+* `UpgradeMode` ([MergeIntoNew](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Enums/Auto/Config/EConfigVersionUpgradeMode.cs) by default): What action to take when the config is outdated.
+
+### Examples
+```csharp
+public class InsanityLibConfig
+{
+    [AutoConfig("InsanityLibConfig.json", ServerSync = true, CreateIfNotExist = true, DefaultOnError = true)] 
+    public static InsanityLibConfig Instance { get; set; }
+
+    /// <summary>
+    /// Wether feature X is enabled or not.
+    /// </summary>
+    [DefaultValue(true)]
+    public bool Enable_Feature_X { get; set; } = true;
+
+    /// <summary>
+    /// Chance that feature Y will trigger.
+    /// </summary>
+    [DefaultValue(0.5f)]
+    [Range(0, 1)]
+    public float Feature_Y_Chance { get; set; } = 0.5f;
+
+    /// <summary>
+    /// Is used to identify the mod in the logs.
+    /// </summary>
+    [DefaultValue("[insanitylib]")]
+    [Required(AllowEmptyStrings = false, ErrorMessage = "The Debug_Identifier has to be configured, otherwise it will crash during startup")]
+    public string Debug_Identifier { get; set; } = "[insanitylib]";
+
+    /// <summary>
+    /// The version of the config file. <br />
+    /// This indicateds the version of the config file and is used for upgrading the config file.
+    /// </summary>
+    [VersionIdentifier(1, UpgradeMode = EConfigVersionUpgradeMode.MergeIntoNew)]
+    public int ConfigVersion { get; set; } = 1;
+}
+```
+![image](https://github.com/user-attachments/assets/c6235c26-57f0-459b-8dd4-7a11d15c1508)
