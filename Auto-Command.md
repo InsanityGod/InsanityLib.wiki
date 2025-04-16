@@ -13,7 +13,7 @@ Properties:
 
 _Note: keep in mind that client side commands start with `.` while server side commands start with `/`_
 
-In addition you can describe you command using code documentation (remember to enable the output of the documentation file)
+In addition you can describe you command using code documentation ([make sure to enable this](https://github.com/InsanityGod/InsanityLib/wiki/Other-Info#documentation-file))
 
 ### [CommandParameter]
 Can be applied to the parameters of an `[AutoCommand]` method to indicate that the parameter has to be provided by the Command Executor rather then the `IServiceProvider`.
