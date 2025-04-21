@@ -1,6 +1,6 @@
 ## Attributes
 ### [AutoConfig]
-Can be applied on static fields/properties for automatic config collecting, parsing, validation and syncing.
+Can be applied on static fields/properties for automatic config collecting, parsing, validation, syncing and documentation in config file.
 
 _Note: config loading happens in the `StartPre` stage_
 
@@ -19,6 +19,7 @@ Properties:
 * `UpgradeMode` ([`EConfigVersionUpgradeMode.MergeIntoNew`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Enums/Auto/Config/EConfigVersionUpgradeMode.cs) by default): What action to take when the config is outdated.
 
 ## Examples
+### Config Class
 ```csharp
 public class InsanityLibConfig
 {
@@ -53,4 +54,28 @@ public class InsanityLibConfig
     public int ConfigVersion { get; set; } = 1;
 }
 ```
+### Console Output
 ![image](https://github.com/user-attachments/assets/c6235c26-57f0-459b-8dd4-7a11d15c1508)
+
+### JSON File Output
+```json5
+{
+  // Wether feature X is enabled or not.
+  // Default: True
+  "Enable_Feature_X": true,
+
+  // Chance that feature Y will trigger.
+  // Default: 0.5
+  // Range: 0 ~ 1
+  "Feature_Y_Chance": 0.5,
+
+  // Is used to identify the mod in the logs.
+  // Default: [insanitylib]
+  // Required: The Debug_Identifier has to be configured, otherwise it will crash during startup
+  "Debug_Identifier": "[insanitylib]",
+
+  // The version of the config file.
+  // This indicateds the version of the config file and is used for upgrading the config file.
+  "ConfigVersion": 1
+}
+```
