@@ -18,8 +18,8 @@ You can define the following language keys:
 * `"MODID:transition-CODE-duration-days"`
 * `"MODID:transition-CODE-duration-years"`
 * `"MODID:transition-CODE-handbook"`
+
 See the examples for clearer insight to what these should contain.
-note:canoveride
 
 ## Defining custom transition logic
 You can create custom transition logic by creating a new class that inherits from the existing [TransitionHandler](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Handlers/TransitionHandler.cs), overriding the parts you want to change and registering it.
@@ -28,6 +28,7 @@ CustomTransition.RegisterHandler<MyCustomTransitionHandler>("modid:mycustomtrans
 ```
 _Note: If you are using the [AutoRegistryAttribute](https://github.com/InsanityGod/InsanityLib/wiki/Auto-Registry) then it will be registered automatically._
 ## Examples
+### Custom transition Type
 ```json5
 {
   "Code": "melt",
@@ -38,6 +39,19 @@ _Note: If you are using the [AutoRegistryAttribute](https://github.com/InsanityG
 }
 ```
 
+### Language keys
+```json5
+{
+  "transition-melt": "<font color=\"burlywood\">Meltable.</font>",
+  "transition-melt-progression": "<font color=\"burlywood\">Meltable.</font> {0}% melted",
+  "transition-melt-duration-hours": "Will <font color=\"burlywood\">melt</font> in {p0:less than an hour|# hour|# hours}",
+  "transition-melt-duration-days": "Will <font color=\"burlywood\">melt</font> in {p0:less than a day|# day|# days}",
+  "transition-melt-duration-years": "Will <font color=\"burlywood\">melt</font> in {p0:less than a year|# year|# years}",
+  "transition-melt-handbook": "Melts into",
+}
+```
+
+### Custom transition logic
 ```csharp
 public class TemperatureTransitionHandler : TransitionHandler
 {
