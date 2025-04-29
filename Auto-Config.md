@@ -18,6 +18,12 @@ Properties:
 * `ExpectedValue` (Required in constructor): The expected value for an up to date config file.
 * `UpgradeMode` ([`EConfigVersionUpgradeMode.MergeIntoNew`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Enums/Auto/Config/EConfigVersionUpgradeMode.cs) by default): What action to take when the config is outdated.
 
+## JSON Patching
+Both the "value" and "when" field in JSON patches can be resolved from the AutoConfig using the following scheme:
+```
+config://RelativePathToConfig/ConfigName/PropertyPath
+```
+
 ## Examples
 ### Config Class
 ```csharp
@@ -77,5 +83,26 @@ public class InsanityLibConfig
   // The version of the config file.
   // This indicateds the version of the config file and is used for upgrading the config file.
   "ConfigVersion": 1
+}
+```
+
+### JSON Patch
+```json5
+{
+  "file": "game:itemtypes/part/poundercap.json",
+  "op": "addmerge",
+  "path": "/durabilitybytype",
+  "value": {
+    "*-tinbronze": 750,
+    "*-bismuthbronze": 900,
+    "*-blackbronze": 1100,
+    "*-iron": 1800,
+    "*-meteoriciron": 2100,
+    "*-steel": 4500
+  },
+  "condition": {
+    "when": "config://WearAndTear/Server/SpecialPartsConfig/Pounder",
+    "isValue": "true"
+  }
 }
 ```
