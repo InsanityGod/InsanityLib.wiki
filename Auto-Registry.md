@@ -5,7 +5,7 @@ Can be applied to assembly for automatic registration to class registry
 Properties:
 * `Domain` (Required in constructor): The domain you are registering stuff for
 
-Registry name is as following: "domain:classname"
+Registry name is as following: "domain:ClassName"
 
 Currently the following classes will be automatically registered:
 * Item
