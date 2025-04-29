@@ -8,7 +8,7 @@ _Note: under the hood this uses the [Enum Extension Util](https://github.com/Ins
 Properties:
 * `Code` : The identifier of the transition.
 * `Handler` ([`'insanitylib:transitionhandler'`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Handlers/TransitionHandler.cs) by default): The transition handler to use.
-* `Attributes` : Like with Items and Blocks, these can be used to provide extra information.=
+* `Attributes` : Like with Items and Blocks, these can be used to provide extra information.
 
 ## Defining language keys
 You can define the following language keys:
