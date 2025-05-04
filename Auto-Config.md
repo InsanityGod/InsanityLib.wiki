@@ -92,14 +92,7 @@ public class InsanityLibConfig
   "file": "game:itemtypes/part/poundercap.json",
   "op": "addmerge",
   "path": "/durabilitybytype",
-  "value": {
-    "*-tinbronze": 750,
-    "*-bismuthbronze": 900,
-    "*-blackbronze": 1100,
-    "*-iron": 1800,
-    "*-meteoriciron": 2100,
-    "*-steel": 4500
-  },
+  "value": "config://WearAndTear/Server/SpecialPartsConfig/PounderCapDurability",
   "condition": {
     "when": "config://WearAndTear/Server/SpecialPartsConfig/Pounder",
     "isValue": "true"
