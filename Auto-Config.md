@@ -23,6 +23,7 @@ Both the "value" and "when" field in JSON patches can be resolved from the AutoC
 ```
 config://RelativePathToConfig/ConfigName/PropertyPath
 ```
+_Note: This only works on configs registered with the [AutoConfig] attribute_
 
 ## Examples
 ### Config Class
