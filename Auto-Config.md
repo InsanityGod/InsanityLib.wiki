@@ -25,6 +25,16 @@ config://RelativePathToConfig/ConfigName/PropertyPath
 ```
 _Note: This only works on configs registered with the [AutoConfig] attribute_
 
+## [ConfigLib](https://mods.vintagestory.at/show/mod/9551) Integration
+Similar to [AutoConfigLib](https://mods.vintagestory.at/autoconfiglib), insanitylib automatically creates the ImGUI interface for ConfigLib.
+For better config generation you can make use of [Data Annotation](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations) attributes and code documentation.
+
+Key differences between this and AutoConfigLib:
+1. Config validation (members are validated and result is shown in interface, both on edit and on save)
+2. Config Methods (buttons) are to be registered using the [ConfigMethodAttribute] attribute
+3. Better integration with InsanityLib features such as [Enum Extension](https://github.com/InsanityGod/InsanityLib/wiki/Enum-Extension-Util)
+4. Context menu tools (such as copy and paste)
+
 ## Examples
 ### Config Class
 ```csharp
@@ -57,6 +67,7 @@ public class InsanityLibConfig
     /// The version of the config file. <br />
     /// This indicateds the version of the config file and is used for upgrading the config file.
     /// </summary>
+    [ReadOnly(true)]
     [VersionIdentifier(1, UpgradeMode = EConfigVersionUpgradeMode.MergeIntoNew)]
     public int ConfigVersion { get; set; } = 1;
 }
@@ -86,6 +97,10 @@ public class InsanityLibConfig
   "ConfigVersion": 1
 }
 ```
+
+### ConfigLib Output
+![image](https://github.com/user-attachments/assets/6ee56fb7-fa98-4d0b-b928-89f4a5a7e279)
+
 
 ### JSON Patch
 ```json5
