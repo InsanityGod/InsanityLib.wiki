@@ -35,17 +35,6 @@ Key differences between this and AutoConfigLib:
 3. Better integration with InsanityLib features such as [Enum Extension](https://github.com/InsanityGod/InsanityLib/wiki/Enum-Extension-Util)
 4. Context menu tools (such as copy and paste)
 
-## Translation Support (W.I.P)
-On top of the usage of code documentation and attributes you can make use of the language strings to create translations.
-
-all language keys for this are prefixed with `insanitylib:cfg` followed by:
-* `-dsc` (description)
-* `-name`
-* `-example`
-* `-returns`
-
-Followed by the path to the member in the code (`-namespace-type-member`)
-
 ## Examples
 ### Config Class
 ```csharp
