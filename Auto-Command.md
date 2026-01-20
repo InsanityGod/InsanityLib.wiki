@@ -58,7 +58,7 @@ public static class Commands
 ![image](https://github.com/user-attachments/assets/352a628c-a515-4b12-aea9-77524fa4057f)
 
 # Manual Registration
-Auto Commands can now be manually created for adapting them to existing methods. Keep in mind that this means you cannot add [CommandParameter] attributes to the parameters this way, so if you need more control consider creating a wrapper method instead.
+Auto Commands can also be manually created for adapting them to existing methods. Keep in mind that this means you cannot add [CommandParameter] attributes to the parameters this way, so if you need more control consider creating a wrapper method instead.
 
 ## Examples
 ```csharp
