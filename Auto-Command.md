@@ -1,6 +1,6 @@
 ## Attributes
 ### [AutoCommand]
-Can be applied on methods to automatically register them as a command in game, keep in mind that for instance methods (so not static) the instance needs to be resolve able through the service provider (see [`InsanityLibModSystem.ServiceContainer`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/InsanityLibModSystem.cs)).
+Can be applied on methods to automatically register them as a command in game, keep in mind that for instance methods (so not static) the instance needs to be resolve able through the service provider.
 
 Properties:
 * `Name` (`Method.Name` by default): The name of the command.
