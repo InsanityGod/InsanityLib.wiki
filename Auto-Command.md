@@ -22,7 +22,7 @@ Properties:
 * `Provider` ([`EParamProvider.ArgumentParser`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Auto/Command/Argument/EParamProvider.cs) by default): How the parameter should be provided.
 * `ContextualSource` ([`EContextualSource.ArgumentParser`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Auto/Command/Argument/EContextualSource.cs) by default): Allows for parameters to be resolved contextually, __if set will override `Provider` to [`EParamProvider.ContextualProvider`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Auto/Command/Argument/EParamProvider.cs)__
 
-In addition [Validation](https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/validation?view=aspnetcore-7.0) can be done through [Validator Attributes](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations?view=net-7.0)
+In addition validation can be done through [Validator Attributes](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations?view=net-8.0)
 ## Examples
 ```csharp
 public static class Commands
