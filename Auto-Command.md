@@ -19,8 +19,8 @@ In addition you can describe your command using code documentation ([make sure t
 Can be applied to the parameters of an `[AutoCommand]` method to manually specify how the argument should be collected, if its not present then it will decide this automatically.
 
 Properties:
-* `Source` ([`EParamProvider.ArgumentParser`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Auto/Command/Argument/EParamProvider.cs) by default): How the parameter should be collected.
-* `ContextualSource` ([`EContextualSource.None`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Auto/Command/Argument/EContextualSource.cs) by default): Allows for parameters to be resolved contextually, __if set will override `Source` to [`EParamProvider.ContextualProvider`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Auto/Command/Argument/EParamProvider.cs)__
+* `Provider` ([`EParamProvider.ArgumentParser`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Auto/Command/Argument/EParamProvider.cs) by default): How the parameter should be provided.
+* `ContextualSource` ([`EContextualSource.ArgumentParser`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Auto/Command/Argument/EContextualSource.cs) by default): Allows for parameters to be resolved contextually, __if set will override `Provider` to [`EParamProvider.ContextualProvider`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Auto/Command/Argument/EParamProvider.cs)__
 
 In addition [Validation](https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/validation?view=aspnetcore-7.0) can be done through [Validator Attributes](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations?view=net-7.0)
 ## Examples
