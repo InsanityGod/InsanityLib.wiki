@@ -1,41 +1,46 @@
-## Attributes
-### [AutoConfig]
-Can be applied on static fields/properties for automatic config collecting, parsing, validation, syncing and documentation in config file.
+# Attributes
+## [AutoConfig]
+Can be applied on static fields/properties to simplify config management.
 
-_Note: config loading happens in the `StartPre` stage_
+Basic Features: 
+- Config collection & parsing.
+- Syncing.
+
+Advanced Features (requires InsanityLib present): 
+- validation (and auto fixing if possible through attributes such as `[DefaultValue]`).
+- Documentation in the config file.
 
 Properties:
 * `Path` (Required in constructor): The path to the config file, relative to config folder.
-* `DefaultOnError` (`true` by default): Whether it should create a default config instance if it could not understand/read the config file.
-* `CreateIfNotExist` (`true` by default): Whether the config should be automatically created if it does not exist yet.
 * `ServerSync` (`false` by default): Whether the config file should be synced from server to client.
 
-[Validation](https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/validation?view=aspnetcore-7.0) can be done through [Validator Attributes](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations?view=net-7.0), in the event that this validation fails an attempt will be made to use the default value specified by the `[DefaultValue]` attribute (if successful this will result in a warning, otherwise an exception will be thrown and if `DefaultOnError` is enabled it will use default config instance instead)
-### [VersionIdentifier]
+___Note: [Validation](https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/validation?view=aspnetcore-7.0) can be done through [Validator Attributes](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations?view=net-7.0)___
+<br/>
+<br/>
+
+## [VersionIdentifier] [Hard Dependency]
 Can be applied on fields/properties at the top level of the config to keep track of major config changes and how to handle them.
 
 Properties:
 * `ExpectedValue` (Required in constructor): The expected value for an up to date config file.
-* `UpgradeMode` ([`EConfigVersionUpgradeMode.MergeIntoNew`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Enums/Auto/Config/EConfigVersionUpgradeMode.cs) by default): What action to take when the config is outdated.
+* `UpgradeMode` ([`EConfigVersionUpgradeMode.MergeIntoNew`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Auto/Config/EConfigVersionUpgradeMode.cs) by default): What action to take when the config is outdated.
+<br/>
 
-## JSON Patching
-Both the "value" and "when" field in JSON patches can be resolved from the AutoConfig using the following scheme:
+# Using Config Values from JSON [Hard Dependency]
+Config values can be used from JSON using [Path Resolvers](https://github.com/InsanityGod/InsanityLib/wiki/Path-Resolvers)
 ```
 config://RelativePathToConfig/ConfigName/PropertyPath
 ```
-_Note: This only works on configs registered with the [AutoConfig] attribute_
+<br/>
 
-## [ConfigLib](https://mods.vintagestory.at/show/mod/9551) Integration
-Similar to [AutoConfigLib](https://mods.vintagestory.at/autoconfiglib), insanitylib automatically creates the ImGUI interface for ConfigLib.
+
+# [ConfigLib](https://mods.vintagestory.at/show/mod/9551) Integration [Hard Dependency]
+Similar to [AutoConfigLib](https://mods.vintagestory.at/autoconfiglib), InsanityLib automatically creates the ImGui interface for ConfigLib.
 For better config generation you can make use of [Data Annotation](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations) attributes and code documentation.
 
-Key differences between this and AutoConfigLib:
-1. Config validation (members are validated and result is shown in interface, both on edit and on save)
-2. Config Methods (buttons) are to be registered using the [ConfigMethodAttribute] attribute
-3. Better integration with InsanityLib features such as [Enum Extension](https://github.com/InsanityGod/InsanityLib/wiki/Enum-Extension-Util)
-4. Context menu tools (such as copy and paste)
+___Note: if InsanityLib is not present then configs will show up through AutoConfigLib if present___
 
-## Examples
+# Examples
 ### Config Class
 ```csharp
 public class InsanityLibConfig
