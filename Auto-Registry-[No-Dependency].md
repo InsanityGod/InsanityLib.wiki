@@ -7,6 +7,6 @@ Currently the following classes will be automatically registered:
 * BlockBehavior
 * BlockEntity
 * BlockEntityBehavior
-* ITransitionHandler
+* [ITransitionHandler](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Extended/Transitions/ITransitionHandler.cs)
 
 ___Note: Registry name is as following: "modID:ClassName"___
