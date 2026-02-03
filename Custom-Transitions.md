@@ -7,7 +7,7 @@ _Note: under the hood this uses the [Enum Extension Util](https://github.com/Ins
 
 Properties:
 * `Code` : The identifier of the transition.
-* `Handler` ([`'insanitylib:transitionhandler'`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Handlers/TransitionHandler.cs) by default): The transition handler to use.
+* `Handler` ([`'insanitylib:TransitionHandler'`](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Extended/Transitions/TransitionHandler.cs) by default): The transition handler to use.
 * `Attributes` : Like with Items and Blocks, these can be used to provide extra information.
 
 ## Defining language keys
@@ -21,12 +21,6 @@ You can define the following language keys:
 
 See the examples for clearer insight to what these should contain.
 
-## Defining custom transition logic
-You can create custom transition logic by creating a new class that inherits from the existing [TransitionHandler](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Handlers/TransitionHandler.cs), overriding the parts you want to change and registering it.
-```csharp
-CustomTransition.RegisterHandler<MyCustomTransitionHandler>("modid:mycustomtransitionhandler");
-```
-_Note: If you are using the [AutoRegistryAttribute](https://github.com/InsanityGod/InsanityLib/wiki/Auto-Registry) then it will be registered automatically._
 ## Examples
 ### Custom transition Type
 ```json5
@@ -87,4 +81,4 @@ public class TemperatureTransitionHandler : TransitionHandler
     }
 }
 ```
-_Note: This code comes from the BrainFreeze Repository (full code can be seen there)._
+_Note: This code comes from the [BrainFreeze Repository](https://github.com/InsanityGod/BrainFreeze) (full code can be seen there)._
