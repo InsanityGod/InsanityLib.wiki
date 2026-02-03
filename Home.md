@@ -1,8 +1,13 @@
 # Warning this library is currently undergoing a major refactor (version 2.x)
 
 ## Welcome to the InsanityLib wiki!
-I made this library to simplify, generalize and centralize my logic. (because some things can only be done once, like EnumExtension)
+The purpose of this library is simplify, generalize and centralize logic.
+(because some things can only be done once, like EnumExtension)
 
-This library was mostly made for my own usage, so don't be surprised if documentation is lacking somewhere. Nevertheless I'll try to keep this wiki somewhat up to date.
+## Dependency
+Depending on the feature the actual library may be required as a hard dependency:
+- [Hard Dependency] (dependency is required)
+- [Soft Dependency] (basic functionality will work without, full functionality activates if InsanityLib is present)
+- [No Dependency] (works entirely without InsanityLib present)
 
 ### Planned Features
