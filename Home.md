@@ -13,7 +13,7 @@ Depending on the feature the actual library may be required as a hard dependency
 ## Usage / Setup
 To use the library you will first need to add the following to the csproj file:
 
-___Note: TODO template___
+___Note: TODO create full template___
 ```xml
 <!-- InsanityLib Minimal Template Start -->
 
