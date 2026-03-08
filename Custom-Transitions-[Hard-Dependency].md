@@ -41,9 +41,11 @@ See the examples for clearer insight to what these should contain.
   "transition-melt-duration-hours": "Will <font color=\"burlywood\">melt</font> in {p0:less than an hour|# hour|# hours}",
   "transition-melt-duration-days": "Will <font color=\"burlywood\">melt</font> in {p0:less than a day|# day|# days}",
   "transition-melt-duration-years": "Will <font color=\"burlywood\">melt</font> in {p0:less than a year|# year|# years}",
+
   "handbook-processesinto-transition-melt-hours": "After {p0:less than an hour|a hour|# hours} on average, melts into",
   "handbook-processesinto-transition-melt-days": "After {p0:|a day|# days} on average, melts into",
   "handbook-processesinto-transition-melt-years": "After {p0:|a year|#.# years} on average, melts into",
+  "handbook-createdby-transition-melt": "Melting",
 }
 ```
 
