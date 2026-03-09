@@ -1,5 +1,3 @@
-# Warning this library is currently undergoing a major refactor (version 2.x)
-
 ## Welcome to the InsanityLib wiki!
 The purpose of this library is simplify, generalize and centralize logic.
 (because some things can only be done once, like EnumExtension)
@@ -13,7 +11,6 @@ Depending on the feature the actual library may be required as a hard dependency
 ## Usage / Setup
 To use the library you will first need to add the following to the csproj file:
 
-___Note: TODO create full template___
 ```xml
 <!-- InsanityLib Minimal Template Start -->
 
