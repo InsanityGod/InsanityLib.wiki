@@ -47,7 +47,7 @@ To use the library you will first need to add the following to the csproj file:
 </ItemGroup>
 
 <ItemGroup>
-	<PackageReference Include="TheInsanityGod.VintageStory.InsanityLib" Version="2.0.0" PrivateAssets="All" />
+	<PackageReference Include="TheInsanityGod.VintageStory.InsanityLib" Version="2.*" PrivateAssets="All" />
 	<PackageReference Include="JsonPeek" Version="1.2.0" />
 </ItemGroup>
 <!-- InsanityLib Minimal Template End -->
