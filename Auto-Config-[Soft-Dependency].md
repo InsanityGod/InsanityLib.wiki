@@ -27,7 +27,7 @@ Properties:
 <br/>
 
 # Using Config Values from JSON [Hard Dependency]
-Config values can be used from JSON using [Path Resolvers](https://github.com/InsanityGod/InsanityLib/wiki/Path-Resolvers)
+Config values can be used from JSON using [Path Resolvers](https://github.com/InsanityGod/InsanityLib/wiki/Path-Resolvers-%5BHard-Dependency%5D)
 ```
 config://RelativePathToConfig/ConfigName/PropertyPath
 ```
