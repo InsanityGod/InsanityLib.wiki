@@ -1,7 +1,7 @@
 _Note: under the hood this uses the [Enum Extension Util](https://github.com/InsanityGod/InsanityLib/wiki/Enum-Extension-Util)_
 
 ## Defining a custom transition type
-[Custom transition types](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/JsonAssets/TransitionType.cs) are defined through json in the `assets/domain/transitiontypes` folder.
+[Custom transition types](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Extended/Transitions/TransitionType.cs) are defined through json in the `assets/domain/transitiontypes` folder.
 
 ![image](https://github.com/user-attachments/assets/4db7b811-10e5-4b04-95b9-09028def894e)
 
