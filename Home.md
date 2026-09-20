@@ -8,7 +8,7 @@ Depending on the feature the actual library may be required as a hard dependency
 - [Soft Dependency] (basic functionality will work regardless but full functionallity requires InsanityLib present)
 - [No Dependency] (works entirely without InsanityLib present)
 
-## Usage / Setup W.I.P
+## Usage / Setup
 To use the library simply add a project reference:
 ```xml
 <ItemGroup>
