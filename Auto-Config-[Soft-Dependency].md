@@ -40,6 +40,26 @@ For better config generation you can make use of [Data Annotation](https://learn
 
 ___Note: if InsanityLib is not present then configs will show up through AutoConfigLib if present___
 
+# Integrated Mod Manager Integration [Hard Dependency*]
+InsanityLib automatically generates or merges with your IMM file runtime, where it fills your Auto Configs into the `Configuration` section.
+
+*The config file can be exported (or generated for non AutoConfigs) using the [following commands](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Util/IMMCommands.cs):
+
+`/insanitylib imm export [domain] [pretty? = false]`
+
+Exports the currently loaded IMM files for a given domain.
+
+`/insanitylib imm generate [relativeConfigPath] [appSide] [typeByName] [pretty? = true]`
+
+Generates a IMM config for a specific c# type where:
+- `relativeConfigPath`: path relative to ModConfig folder
+- `appSide`: `Client` or `Server` (InsanityLib does not support mixing server and client settings in a single AutoConfig)
+- `typeByName`: `namespace.classname`
+
+Both these commands will output the file into a `Exports/IMM` folder inside your data folder (exact path will be printed to chat)
+
+_Note: pretty refers to the JSON file, not the actual interface_
+
 # Examples
 ### Config Class
 ```csharp
