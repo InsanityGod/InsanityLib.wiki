@@ -40,7 +40,7 @@ For better config generation you can make use of [Data Annotation](https://learn
 
 ___Note: if InsanityLib is not present then configs will show up through AutoConfigLib if present___
 
-# Integrated Mod Manager Integration [Hard Dependency*]
+# [Integrated Mod Manager](https://mods.vintagestory.at/imm) Integration [Hard Dependency*]
 InsanityLib automatically generates or merges with your IMM file runtime, where it fills your Auto Configs into the `Configuration` section.
 
 *The config file can be exported (or generated for non AutoConfigs) using the [following commands](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Util/IMMCommands.cs):
@@ -59,6 +59,17 @@ Generates a IMM config for a specific c# type where:
 Both these commands will output the file into a `Exports/IMM` folder inside your data folder (exact path will be printed to chat)
 
 _Note: pretty refers to the JSON file, not the actual interface_
+
+## Current Limitations
+- For configs that are not synchronized you will only see the client config (this is a limitation due to how InsanityLib defines configs)
+
+# [ConfigKit](https://mods.vintagestory.at/configkit) Integration [Hard Dependency*]
+Auto Configs are automatically registered to ConfigKit which is also responsible for the rendering logic (unlike with ConfigLib) since they use the same standard data annotation attributes as this mod it should generally work out of the box.
+
+*Right now it's a hard dependency, I will add compile time logic for optional dependency later
+
+## Current Limitations
+- Only Synchronized configs are registered (this is a limitation due to how InsanityLib defines configs)
 
 # Examples
 ### Config Class
