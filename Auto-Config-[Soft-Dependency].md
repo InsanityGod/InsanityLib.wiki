@@ -43,7 +43,7 @@ ___Note: if InsanityLib is not present then configs will show up through AutoCon
 # [Integrated Mod Manager](https://mods.vintagestory.at/imm) Integration [Hard Dependency*]
 InsanityLib automatically generates or merges with your IMM file runtime, where it fills your Auto Configs into the `Configuration` section.
 
-*The config file can be exported (or generated for non AutoConfigs) using the [following commands](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Util/IMMCommands.cs):
+*The config file can be exported (or generated for non AutoConfigs) using the [following commands](https://github.com/InsanityGod/InsanityLib/blob/master/InsanityLib/Util/IMMCommands.cs) and added in the normal location as fallback for when InsanityLib is not present:
 
 `/insanitylib imm export [domain] [pretty? = false]`
 
