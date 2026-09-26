@@ -1,5 +1,8 @@
 ## New Tags
+
+### [Path Resolver](https://github.com/InsanityGod/InsanityLib/wiki/Path-Resolvers-%5BHard-Dependency%5D) conditional tags
 - `<if condition='Path'>only rendered if condition matches</if>`
 - `<value>Path</value>`
 
-_Note: `Path` here refers to usage of [Path Resolver](https://github.com/InsanityGod/InsanityLib/wiki/Path-Resolvers-%5BHard-Dependency%5D)_
+### Other tags
+- `<lang>domain:langcode</lang>` **make sure to specify `domain` as it cannot automatically be inferred here and will default to `game`!**
