@@ -5,4 +5,4 @@
 - `<value>Path</value>`
 
 ### Other tags
-- `<lang>domain:langcode</lang>` **make sure to specify `domain` as it cannot automatically be inferred here and will default to `game`!**
+- `<lang 0='arg0_content' 1='arg1_content'>domain:langcode</lang>` make sure to specify `domain` as it cannot automatically be inferred here and will default to `game`!**
