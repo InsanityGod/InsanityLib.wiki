@@ -51,22 +51,13 @@ See the examples for clearer insight to what these should contain.
 
 ### Custom transition logic
 ```csharp
-public class TemperatureTransitionHandler : TransitionHandler
+// Older version just inherited `TransitionHandler`, this still works but inheriting `TransitionHandler<TAttributes>` is recommended
+public class TemperatureTransitionHandler : TransitionHandler<TemperatureTransitionAttributes>
 {
-    public bool Invert { get; private set; }
-    
-    public override void LoadAttributes(JsonObject attributes)
-    {
-        if(attributes == null) return;
-        Invert = attributes["Invert"].AsBool(Invert);
-    }
 
     public const float DefaultFreezePoint = 0;
-    public static float GetFreezingPoint(ItemSlot slot)
-    {
-        var attr = slot.Itemstack?.Collectible.Attributes;
-        return attr != null ? attr["freezePoint"].AsFloat() : DefaultFreezePoint;
-    }
+
+    public static float GetFreezingPoint(ItemSlot slot) => slot.Itemstack?.Collectible.Attributes?["freezePoint"].AsFloat(DefaultFreezePoint) ?? DefaultFreezePoint;
 
     public override float GetTransitionRateMul(IWorldAccessor world, ItemSlot inSlot, float currentResult)
     {
@@ -74,14 +65,14 @@ public class TemperatureTransitionHandler : TransitionHandler
 
         var pos = inSlot.Inventory?.Pos ?? (inSlot.Inventory as InventoryBasePlayer)?.Player.Entity.Pos.AsBlockPos;
         if(pos == null) return multiplier;
-        if (!world.BlockAccessor.IsValidPos(pos)) return multiplier;
+        if (!world.BlockAccessor.IsValidPos(pos)) return multiplier; //TODO maybe add logging
 
         var freezingPoint = GetFreezingPoint(inSlot);
-        var temperature = GetTemperatureAtPos(world, inSlot, pos); //This method is not relevant for the example
+        var temperature = GetTemperatureAtPos(world, inSlot, pos);
         var diffMult = Math.Abs(temperature - freezingPoint) / 5;
 
-        if (Invert) return temperature >= freezingPoint ? diffMult : -diffMult;
-        return temperature <= freezingPoint ? diffMult : -diffMult;
+        if (Attributes.Invert) return temperature >= freezingPoint ? diffMult : -diffMult;
+        return (temperature <= freezingPoint ? diffMult : -diffMult) * Attributes.GlobalMultiplier;
     }
 }
 ```
