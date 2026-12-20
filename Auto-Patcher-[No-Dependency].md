@@ -29,5 +29,3 @@ partial void ManualPatches(Harmony harmony, ICoreAPI api)
 
 ## Legacy
 when `:` is not specified in the category it is assumed that `type` is `mod`, this is to avoid breaking existing mods. This might be removed at a later point so it is not recommended to use this approach anymore.
-
-For finer control you can use the `[HarmonyPatchCategory]` to group patches: if the category name matches a ModID then it will be automatically applied, if not then you can manually decide when to patch this category by implementing the `partial ManualPatches` method.
