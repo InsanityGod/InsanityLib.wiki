@@ -1,4 +1,3 @@
-# WARNING: this page is still W.I.P (feature hasn't been released yet)
 ## Conditional JSON content
 
 Assets or parts thereof can be conditionally included/excluded by adding a `requiresMods` field to the JSON (this includes patches and language files). In this you can specify the following:
