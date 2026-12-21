@@ -1,4 +1,3 @@
-# WARNING: this page is still W.I.P (feature hasn't been released yet)
 ## Late Patches
 All patches in `patches/insanitylib-late/` are applied after normal patches, ordered by `Domain` and then `Path`.
 
